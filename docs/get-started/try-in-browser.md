@@ -340,6 +340,11 @@ have worked costs 250 cr.
 - Which reason would most change your mind if its range crossed zero?
 - What does WHY? tell you about the rover, and what does it only tell you about the
   model?
+- Did the outcome show that your decision was good, or that the model is
+  calibrated? One mission can show neither: a good call can fail and a poor
+  one can succeed. Whether the chances are calibrated is a question about many
+  held-out cases, which {doc}`Evaluate CE <../practitioner/evaluate_ce>` shows
+  how to check.
 ```
 
 ::::{dropdown} Regression option: Precision Works

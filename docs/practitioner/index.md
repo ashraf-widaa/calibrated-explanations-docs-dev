@@ -44,6 +44,59 @@ All tutorials are listed, with a suggested order, in
 4. {doc}`Task API comparison <task_api_comparison>`: choose between the
    wrapper and lower-level calls.
 
+(practitioner-goal-routes)=
+## 4. Follow a route by goal
+
+Each route is a short reading order through existing pages: understand the
+idea, try it, then check what the result does and does not establish. Start
+with the goal you have now; the routes are optional and share pages.
+
+::::{grid} 1 1 2 3
+:gutter: 3
+
+:::{grid-item-card} Calibration
+{ref}`Understand calibration <wic-calibration>` →
+{doc}`run the classification tutorial <../get-started/quickstart_classification>` →
+{doc}`check the conditions for each mode <../foundations/concepts/calibrated_interval_semantics>`.
+:::
+
+:::{grid-item-card} Ranges and intervals
+{doc}`Identify the quantity and its range <../foundations/how-to/interpret_explanations>` →
+{doc}`turn ranges into decision policies <playbooks/decision-policies>` →
+{doc}`evaluate on held-out data <evaluate_ce>`.
+:::
+
+:::{grid-item-card} Alternatives
+{doc}`Understand alternative explanations <../foundations/concepts/alternatives>` →
+{doc}`filter to ensured alternatives <playbooks/ensured-explanations>` →
+{doc}`restrict to supported values with guarded explanations <../foundations/concepts/guarded_explanations>`.
+:::
+
+:::{grid-item-card} Subgroups
+{doc}`Check the group-specific conditions <../foundations/concepts/calibrated_interval_semantics>` →
+{doc}`configure conditional calibration <../foundations/how-to/conditional_calibration>` →
+{doc}`follow the Mondrian playbook <playbooks/mondrian-calibration>` →
+{doc}`review each group on held-out data <evaluate_ce>`.
+:::
+
+:::{grid-item-card} Rejecting uncertain cases
+{doc}`Understand the decision policy <playbooks/decision-policies>` →
+{doc}`use the reject guide <advanced/reject-policy>` →
+{doc}`read the difficulty-normalised reject research <../researcher/advanced/difficulty_normalized_reject>`.
+:::
+
+:::{grid-item-card} Evidence and review
+{doc}`Interpret the records <../foundations/how-to/interpret_explanations>` →
+{doc}`export explanations <../foundations/how-to/export_explanations>` →
+{doc}`review production defaults <../foundations/how-to/safe-defaults>` →
+{doc}`find the governance policies <../foundations/governance/index>`.
+:::
+::::
+
+These routes point to existing pages; they do not add automatic monitoring,
+recalibration or regulatory compliance. Advanced filtering and reject methods
+have their own prerequisites and limitations, stated on their pages.
+
 ## Recipes
 
 | I want to… | Recipe |

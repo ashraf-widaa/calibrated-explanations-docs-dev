@@ -81,6 +81,71 @@ Regression tutorial →
 :::
 ::::
 
+(mode-workflow-figures)=
+#### The same workflow, mode by mode
+
+Each figure shows where the data and the query enter and what comes out. The
+arrows show information flow, not a required order of calls: one query can
+return prediction information, explanations or both, and an explanation call
+does not need a prediction call first.
+
+::::{tab-set}
+:::{tab-item} Classification
+:sync: mode-classification
+
+```{raw} html
+<figure class="ce-figure">
+  <a href="../_static/figures/ce-mode-classification.svg" title="Open the figure at full size">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../_static/figures/ce-mode-classification-narrow.svg">
+      <img src="../_static/figures/ce-mode-classification.svg" width="1000" height="460" alt="Classification workflow. A fitted classifier and separate labelled calibration data feed Venn–Abers calibration. A query with new-case features, and no target, goes to the calibrated system, which returns the class with probability bounds and factual or alternative explanations in class-probability terms.">
+    </picture>
+  </a>
+</figure>
+```
+
+Everything is on the probability scale, from 0 to 1. The probability bounds belong to the class probability; each feature weight has its own range. Neither is a target-value interval.
+:::
+
+:::{tab-item} Interval regression
+:sync: mode-interval
+
+```{raw} html
+<figure class="ce-figure">
+  <a href="../_static/figures/ce-mode-interval.svg" title="Open the figure at full size">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../_static/figures/ce-mode-interval-narrow.svg">
+      <img src="../_static/figures/ce-mode-interval.svg" width="1000" height="460" alt="Interval regression workflow. A fitted regressor and separate labelled calibration data feed a conformal predictive system. A query with new-case features and the requested percentiles goes to the calibrated system, which returns a value with a prediction interval in the target's units and factual or alternative explanations in the same units.">
+    </picture>
+  </a>
+</figure>
+```
+
+The percentiles are part of the query: by default the 5th and 95th, a 90 % interval. The value, its interval and each feature weight are in the target's units; a weight's range is not a prediction interval.
+:::
+
+:::{tab-item} Probabilistic regression
+:sync: mode-event
+
+```{raw} html
+<figure class="ce-figure">
+  <a href="../_static/figures/ce-mode-event.svg" title="Open the figure at full size">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../_static/figures/ce-mode-event-narrow.svg">
+      <img src="../_static/figures/ce-mode-event.svg" width="1000" height="460" alt="Probabilistic regression workflow. A fitted regressor and separate labelled calibration data are calibrated with a conformal predictive system. A query with new-case features and a threshold t, in the target's units, goes to the calibrated system; for that threshold, CE turns the conformal scores into a Venn–Abers-calibrated probability P(Y ≤ t) with bounds, and explains it with event-probability weights and alternatives.">
+    </picture>
+  </a>
+</figure>
+```
+
+The threshold `t` is part of the query, not of calibration: you pass it when you predict or explain, in the target's units, and CE calibrates the event probability for that threshold. The result, its bounds and each feature weight are on the probability scale.
+:::
+
+::::
+
+Exact assumptions, guarantees and non-guarantees for each mode are in
+{doc}`Guarantees by mode <../foundations/concepts/calibrated_interval_semantics>`.
+
 In every mode you then explain predictions with `explain_factual` and
 `explore_alternatives`; adding `guarded_options` (see
 {doc}`quickstart_guarded`) restricts explanations to typical feature values.
