@@ -57,7 +57,7 @@ these calibrated outputs. Prediction guarantees do not transfer automatically
 to explanation-weight ranges; see
 {doc}`../foundations/concepts/calibrated_interval_semantics`.
 
-For a task-oriented view of the same capabilities (classification, conformal interval regression via CPS, and probabilistic/thresholded regression), see {doc}`../tasks/index`.
+For a task-oriented view of the same capabilities (classification, conformal interval regression via CPS, and probabilistic regression), see {doc}`../tasks/index`.
 
 **Example Usage:**
 

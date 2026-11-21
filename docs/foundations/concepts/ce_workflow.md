@@ -2,6 +2,32 @@
 
 # The CE workflow
 
+<!-- learn-ce:top -->
+
+```{raw} html
+<nav class="ce-journey ce-chapters" aria-label="Learn CE, chapter 3 of 7"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>Why CE</a></li><li><a href="../../get-started/ce-tasks-and-modes.html"><span class="ce-journey-n">2</span>Tasks &amp; modes</a></li><li aria-current="step"><a href="ce_workflow.html"><span class="ce-journey-n">3</span>Workflow</a></li><li><a href="calibration_methods.html"><span class="ce-journey-n">4</span>Calibration</a></li><li><a href="alternatives.html"><span class="ce-journey-n">5</span>Explanations</a></li><li><a href="calibrated_interval_semantics.html"><span class="ce-journey-n">6</span>Guarantees</a></li><li><a href="../../compare.html"><span class="ce-journey-n">7</span>Other methods</a></li></ol></nav>
+```
+
+**{doc}`Learn CE <../../sections/understand-ce>`, chapter 3 of 7: The CE workflow · about 20 minutes.**
+
+:::{admonition} In this chapter
+:class: ce-chapter-goals
+
+You will be able to:
+
+- trace a prediction from fitting through calibration to explanation;
+- say which statistical method CE uses for each mode;
+- construct a factual feature weight from two calibrated predictions;
+- state what the reported ranges rest on.
+
+**Before you start:** Chapters 1 and 2.
+:::
+
+<!-- /learn-ce:top -->
+
+
+
+
 *New to the workflow? The {doc}`Quick Start <../../get-started/try-in-browser>`
 walks through it with two worked cases before this page develops it.*
 
@@ -17,7 +43,7 @@ explanation is constructed.
   <a href="../../_static/figures/ce-in-ml-workflow.svg" title="Open the figure at full size">
     <picture>
       <source media="(max-width: 600px)" srcset="../../_static/figures/ce-in-ml-workflow-narrow.svg">
-      <img src="../../_static/figures/ce-in-ml-workflow.svg" width="1000" height="540" alt="In blue, a conventional workflow: labelled data is split into training and test sets, a model is trained (or an existing one is used), it predicts a label or a raw score, and it is evaluated on the test set. In orange, what CE adds: a calibration set held out from training, a Calibrate step (Venn-Abers predictors or conformal predictive systems) and an Explain step (factual and alternative explanations). CE returns a calibrated prediction with a lower and upper value and an explanation whose rules and weights each have a range; both are evaluated and interpreted on the test set.">
+      <img src="../../_static/figures/ce-in-ml-workflow.svg" width="1000" height="540" alt="In blue, a conventional workflow: labelled data is split into training and test sets, a model is trained (or an existing one is used), it predicts a label or a raw score, and it is evaluated on the test set. In orange, what CE adds: a calibration set held out from training, a Calibrate step (Venn–Abers predictors or conformal predictive systems) and an Explain step (factual and alternative explanations). CE returns a calibrated prediction with a lower and upper value and an explanation whose rules and weights each have a range; both are evaluated and interpreted on the test set.">
     </picture>
   </a>
   <figcaption>Where CE fits in a machine-learning workflow: conventional steps in blue, CE's additions in orange.</figcaption>
@@ -59,9 +85,9 @@ range in the output means.
 :::{div} ce-table-compact
 | Task | Question | Calibration method | Output | Read the range as |
 |---|---|---|---|---|
-| Classification | Which class, and how probable? | Venn-Abers predictors | Merged probability estimate and reported bounds | Bounds of a probability, not a confidence interval (raw pairs); rescaled multiclass bounds require separate interpretation |
+| Classification | Which class, and how probable? | Venn–Abers predictors | Merged probability estimate and reported bounds | Bounds of a probability, not a confidence interval (raw pairs); rescaled multiclass bounds require separate interpretation |
 | Interval regression | Where will the value fall? | Conformal predictive system (CPS) | Prediction with an interval for requested percentiles | An interval for the target value; coverage holds on average over many cases, not for each case, under the method's conditions; exact wording remains under author review |
-| Probabilistic regression | How likely is an event on the value? | CPS scores calibrated with Venn-Abers | Merged event-probability estimate and reported bounds | Bounds of the probability of an event, not an interval for the value; the merge does not inherit the pair's exact calibration property |
+| Probabilistic regression | How likely is an event on the value? | CPS scores calibrated with Venn–Abers | Merged event-probability estimate and reported bounds | Bounds of the probability of an event, not an interval for the value; the merge does not inherit the pair's exact calibration property |
 :::
 
 The exact statements, with their conditions, are in
@@ -73,7 +99,7 @@ authors.*
 Factual and alternative explanations are **explanation types**, not modes:
 both are available in every mode above.
 
-**Venn-Abers**, in one sentence: CE fits the relation between model score and
+**Venn–Abers**, in one sentence: CE fits the relation between model score and
 outcome twice, once pretending the new case is positive and once negative;
 the two fits give the lower and upper probability. **A conformal predictive
 system**, in one sentence: CE uses the model's errors on the calibration set
@@ -178,3 +204,27 @@ then connect the returned quantities to their statistical construction.
 
 Open scientific questions that the CE authors are reviewing are marked
 *under review* on the pages above.
+
+<!-- learn-ce:bottom -->
+
+(learn-ce-ch3-in-the-software)=
+## In the software
+
+The workflow maps onto four calls: `fit`, `calibrate`, a prediction call and an explanation call. An explanation call computes its own calibrated prediction; it does not need a prediction call first.
+
+Apply the workflow to your own data with {doc}`Apply CE to your own data <../../get-started/apply-to-your-data>`; inside a scikit-learn pipeline, use {doc}`Integrate with pipelines <../how-to/integrate_with_pipelines>`.
+
+(learn-ce-ch3-check-yourself)=
+## Check yourself
+
+:::{dropdown} In the worked example the calibrated probability of *benign* is 0.286, and 0.476 with `worst concave points` in the other range. What is the factual weight?
+0.286 − 0.476 = −0.190: the condition lowers the calibrated probability of *benign* by about 0.19.
+:::
+
+:::{dropdown} Does a factual weight describe a cause?
+No. It compares the model's calibrated responses with the feature in different ranges; it describes the model, not the world.
+:::
+
+**Next chapter (4 of 7):** {doc}`How CE calibrates <calibration_methods>`.
+
+<!-- /learn-ce:bottom -->

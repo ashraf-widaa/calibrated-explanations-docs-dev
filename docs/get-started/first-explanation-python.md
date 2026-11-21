@@ -432,7 +432,7 @@ current one.
 A buyer with a budget asks a different question about the same district. A
 **threshold** is a cutoff value on the target, here $300,000. The **event** is "the
 value is at most the threshold", and the question is: *how probable is that event?*
-This is the probabilistic (thresholded) regression mode, asked of the same model.
+This is the probabilistic regression mode, asked of the same model.
 
 ```python
 t = 300_000
@@ -547,6 +547,6 @@ the ranges to behave differently for defined groups, see
   {doc}`regression <quickstart_regression>` tutorials, and the
   {doc}`Practitioner Hub <../practitioner/index>`.
 - {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` and
-  {doc}`Understand CE <../sections/understand-ce>`.
+  {doc}`Learn CE <../sections/understand-ce>`.
 
 Back to the {doc}`Quick Start <try-in-browser>`.

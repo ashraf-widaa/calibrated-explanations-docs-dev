@@ -1,5 +1,31 @@
 # Tasks, modes and capabilities
 
+<!-- learn-ce:top -->
+
+```{raw} html
+<nav class="ce-journey ce-chapters" aria-label="Learn CE, chapter 2 of 7"><ol><li><a href="../what-is-ce.html"><span class="ce-journey-n">1</span>Why CE</a></li><li aria-current="step"><a href="ce-tasks-and-modes.html"><span class="ce-journey-n">2</span>Tasks &amp; modes</a></li><li><a href="../foundations/concepts/ce_workflow.html"><span class="ce-journey-n">3</span>Workflow</a></li><li><a href="../foundations/concepts/calibration_methods.html"><span class="ce-journey-n">4</span>Calibration</a></li><li><a href="../foundations/concepts/alternatives.html"><span class="ce-journey-n">5</span>Explanations</a></li><li><a href="../foundations/concepts/calibrated_interval_semantics.html"><span class="ce-journey-n">6</span>Guarantees</a></li><li><a href="../compare.html"><span class="ce-journey-n">7</span>Other methods</a></li></ol></nav>
+```
+
+**{doc}`Learn CE <../sections/understand-ce>`, chapter 2 of 7: Tasks, data roles and modes · about 15 minutes.**
+
+:::{admonition} In this chapter
+:class: ce-chapter-goals
+
+You will be able to:
+
+- tell a classification task from a regression task;
+- choose the CE mode for your question: classification, interval regression or probabilistic regression;
+- keep the roles of the proper training, calibration and test data apart;
+- find which capabilities each mode supports.
+
+**Before you start:** Chapter 1. Readers new to machine learning can take {doc}`Machine-learning essentials <ml-foundations>`, which this chapter builds on.
+:::
+
+<!-- /learn-ce:top -->
+
+
+
+
 *The {doc}`Quick Start <try-in-browser>` introduces tasks, modes and
 capabilities in plain language ({ref}`section 2 <qs-task-mode-capability>`);
 this page is the full account.*
@@ -10,7 +36,7 @@ targets. CE can explain a target prediction or a probability for an event on
 that target, so choosing the task and choosing the output mode are distinct.
 
 If terms such as *classification* or *calibration set* are new, start with
-{doc}`ml-foundations` and {doc}`why-ce`.
+{doc}`ml-foundations` and {doc}`Why CE was developed <../what-is-ce>`.
 
 ## Choosing your workflow
 
@@ -45,7 +71,7 @@ about it.
 
 Call: `predict_proba` with `uq_interval`.
 
-Calibrated with **Venn-Abers** predictors.
+Calibrated with **Venn–Abers** predictors.
 +++
 Classification tutorial →
 :::
@@ -75,7 +101,7 @@ Regression tutorial →
 
 Call: `predict_proba` with `threshold` and `uq_interval`.
 
-**CPS**, then **Venn-Abers**.
+**CPS**, then **Venn–Abers**.
 +++
 Regression tutorial →
 :::
@@ -160,7 +186,7 @@ when you pass a `threshold`.
 |---|---|---|---|
 | **Prediction task** | What the model predicts | Classification (a class), regression (a number) | Your problem and your model |
 | **CE mode** | Which question CE answers about the prediction, and so how to read the output | Classification; interval regression; probabilistic regression | The model type, and whether you pass a `threshold` |
-| **Calibration method** | The statistical procedure CE uses to calibrate the output | Venn-Abers predictors; conformal predictive systems (CPS); CPS followed by Venn-Abers | Set by the mode, not chosen separately |
+| **Calibration method** | The statistical procedure CE uses to calibrate the output | Venn–Abers predictors; conformal predictive systems (CPS); CPS followed by Venn–Abers | Set by the mode, not chosen separately |
 | **Explanation configuration** | How explanations are produced or constrained | Factual or alternative explanations; guarded explanations; conjunctions; excluded features | Arguments to the explanation calls |
 :::
 
@@ -297,3 +323,31 @@ states the qualifications and open author-review questions for each mode.
 
 Go deeper: {doc}`../foundations/concepts/calibration_methods` shows how
 Venn–Abers and conformal predictive systems work, with worked examples.
+
+<!-- learn-ce:bottom -->
+
+(learn-ce-ch2-in-the-software)=
+## In the software
+
+Classification: `predict_proba(x, uq_interval=True)`. Interval regression: `predict(x, uq_interval=True)`, with `low_high_percentiles` to choose the interval. Probabilistic regression: `predict_proba(x, threshold=t, uq_interval=True)`, with `t` in the target's units.
+
+Worked code for each mode: the {doc}`classification tutorial <quickstart_classification>` and the {doc}`regression tutorial <quickstart_regression>`.
+
+(learn-ce-ch2-check-yourself)=
+## Check yourself
+
+:::{dropdown} A model predicts house prices. You need the probability that a price is at most $300,000. Which mode?
+Probabilistic regression: the same regression model, queried with a threshold `t` in the target's units, returns a calibrated event probability P(Y ≤ t) with bounds.
+:::
+
+:::{dropdown} Is probabilistic regression a different kind of model?
+No. Only the question asked of the regression model changes, by passing `threshold`.
+:::
+
+:::{dropdown} Which data set may the model be trained on?
+Only the proper training set. Calibration data and test data must stay unseen by the model, and the test data must also stay unused by calibration.
+:::
+
+**Next chapter (3 of 7):** {doc}`The CE workflow <../foundations/concepts/ce_workflow>`.
+
+<!-- /learn-ce:bottom -->

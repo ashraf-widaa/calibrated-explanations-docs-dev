@@ -24,7 +24,7 @@ guarantees, assumptions and non-guarantees of each mode, use
 | Mode | API signal | Output | Primary question |
 | --- | --- | --- | --- |
 | Percentile or interval regression | `predict(..., uq_interval=True, low_high_percentiles=...)` | Numeric prediction with CPS percentile interval | Where will `y` fall? |
-| Probabilistic or thresholded regression | `predict_proba(..., threshold=...)` | Calibrated event probability with interval | How likely is an event on `y`? |
+| Probabilistic regression | `predict_proba(..., threshold=...)` | Calibrated event probability with interval | How likely is an event on `y`? |
 
 "Thresholded regression" is another name for probabilistic regression, used
 in implementation documents ({doc}`terminology_thresholded_vs_probabilistic_regression`).
@@ -140,7 +140,7 @@ this describes the model's response, not a cause.
 The two modes use the calibration set differently. Interval mode fits the CPS
 on the full calibration set. Probabilistic mode randomly splits it into two
 halves: one half fits a CPS that scores the threshold event, and the other
-half calibrates those scores with Venn-Abers, so each step uses about half of
+half calibrates those scores with Venn–Abers, so each step uses about half of
 the calibration cases. See {doc}`../../tasks/probabilistic_regression` and,
 for the mathematics, {doc}`calibration_methods` (section 4). *The exact
 validity statement for this two-step construction is under review by the CE

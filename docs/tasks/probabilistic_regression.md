@@ -4,13 +4,15 @@ Probabilistic regression allows you to ask probability questions about a real-va
 
 This is technically implemented as **Thresholded Regression**: you supply a `threshold`, and CE returns the calibrated probability that the outcome satisfies that threshold condition.
 
-## Probabilistic or thresholded regression semantics note
+<span id="probabilistic-or-thresholded-regression-semantics-note"></span>
+
+## Probabilistic regression semantics note
 
 - **Calibration prerequisites**: fit on `x_proper, y_proper` and calibrate on held-out `x_cal, y_cal`.
-- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn-Abers; the exact validity statement remains under author review (SR-15).
+- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn–Abers; the exact validity statement remains under author review (SR-15).
 - **Calibration split**: threshold queries randomly split the calibration set into two
   halves (seeded). One half fits the CPS that scores the threshold event; the other half
-  calibrates those scores with Venn-Abers. Each step therefore uses about half of the
+  calibrates those scores with Venn–Abers. Each step therefore uses about half of the
   calibration cases, and with Mondrian `bins` each group's cases are divided at random
   between the two halves. Interval regression uses the full calibration set.
 - **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).

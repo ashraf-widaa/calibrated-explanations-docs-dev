@@ -641,7 +641,9 @@ with audit_log.open("a", encoding="utf-8") as f:
   In: Proc. ECAI 2024 Workshop. DOI: [10.1007/978-3-031-63787-2_17](https://doi.org/10.1007/978-3-031-63787-2_17)
 - Repository: <https://github.com/Moffran/calibrated_explanations>
 
-### Conformal Prediction and Venn-Abers
+<span id="conformal-prediction-and-venn-abers"></span>
+
+### Conformal Prediction and Venn–Abers
 
 - Shafer, G., & Vovk, V. (2008).
   *A Tutorial on Conformal Prediction.*
@@ -649,7 +651,7 @@ with audit_log.open("a", encoding="utf-8") as f:
 - Vovk, V., Gammerman, A., & Shafer, G. (2005).
   *Algorithmic Learning in a Random World.* Springer.
 - Johansson, U., Löfström, T., & Boström, H. (2021).
-  *Venn-Abers Predictors.*
+  *Venn–Abers Predictors.*
   In: Conformal and Probabilistic Prediction with Applications (COPA 2021).
 
 

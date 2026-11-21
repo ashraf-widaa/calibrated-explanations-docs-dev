@@ -35,8 +35,10 @@ complete Python route for readers who prefer to install CE straight away.
 
 Every page ends with a link to the next.
 
-1. **{doc}`What CE is <../what-is-ce>` (5 minutes).** The definition, the
-   problem CE addresses, what it provides and what it does not.
+1. **{doc}`Why CE was developed <../what-is-ce>` (15 minutes).** The problem
+   CE addresses, what it adds and what it does not. This is chapter 1 of the
+   {doc}`Learn CE <../sections/understand-ce>` tutorial, which teaches the
+   concepts and theory behind every step on this page.
 2. **{doc}`Quick Start <try-in-browser>` (15–30 minutes).**
    Understand what CE adds, choose your task, then create your first
    explanation in the browser (no installation) or in Python with
@@ -65,14 +67,14 @@ explained.
 |---|---|---|
 | Which class, and how probable? | Classification | `predict_proba(X, uq_interval=True)` |
 | Which value, and within what range? | Interval regression | `predict(X, uq_interval=True)` |
-| How probable is it that the value is at most *t*? | Probabilistic (thresholded) regression | `predict_proba(X, uq_interval=True, threshold=t)` |
+| How probable is it that the value is at most *t*? | Probabilistic regression | `predict_proba(X, uq_interval=True, threshold=t)` |
 
 Every mode explains with `explain_factual(X)` and `explore_alternatives(X)`.
 The Quick Start introduces the three modes in
 {ref}`Task, mode and capability <qs-task-mode-capability>`; the full account
-is {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>`. What each range
-guarantees differs by mode: see
-{doc}`Guarantees and limits by mode <../foundations/concepts/calibrated_interval_semantics>`.
+is {doc}`Learn CE, chapter 2: tasks, data roles and modes <ce-tasks-and-modes>`.
+What each range guarantees differs by mode: see
+{doc}`chapter 6: guarantees, assumptions and limits <../foundations/concepts/calibrated_interval_semantics>`.
 
 <span id="reference-and-further-reading"></span>
 
@@ -94,7 +96,7 @@ guarantees differs by mode: see
 
 | I want to… | Go to |
 |---|---|
-| Understand the theory: why CE, calibration by task, guarantees and limits | {doc}`Understand CE <../sections/understand-ce>` |
+| Understand the theory: why CE, calibration by task, guarantees and limits | {doc}`Learn CE <../sections/understand-ce>` |
 | Practise in the browser with a guided scenario | {ref}`Decision Lab <try-decision-lab>` |
 | Experiment with CE outputs in the browser | {ref}`Expert Hub <qs-expert-lab>` |
 | Run a complete first example in Python | {doc}`Your First CE Explanation in Python <first-explanation-python>` |
@@ -106,7 +108,6 @@ guarantees differs by mode: see
 :hidden:
 :maxdepth: 1
 
-What CE Is <../what-is-ce>
 Quick Start <try-in-browser>
 Your First CE Explanation in Python <first-explanation-python>
 Installation <installation>

@@ -111,7 +111,7 @@ input features, prediction, calibrated probability, and explanation weights. Whe
 a regulator or data subject asks "how was this decision made?", the stored JSON
 payload can help inspect the model response. Probability quality can be evaluated
 on held-out data; whether these records meet the accuracy principle
-(Art. 5(1)(d)) is a legal review question, not a consequence of using Venn-Abers.
+(Art. 5(1)(d)) is a legal review question, not a consequence of using Venn–Abers.
 
 **d) Code:**
 

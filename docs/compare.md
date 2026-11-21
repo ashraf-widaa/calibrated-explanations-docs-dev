@@ -1,5 +1,29 @@
 # CE compared with SHAP, LIME, counterfactuals and conformal prediction
 
+<!-- learn-ce:top -->
+
+```{raw} html
+<nav class="ce-journey ce-chapters" aria-label="Learn CE, chapter 7 of 7"><ol><li><a href="what-is-ce.html"><span class="ce-journey-n">1</span>Why CE</a></li><li><a href="get-started/ce-tasks-and-modes.html"><span class="ce-journey-n">2</span>Tasks &amp; modes</a></li><li><a href="foundations/concepts/ce_workflow.html"><span class="ce-journey-n">3</span>Workflow</a></li><li><a href="foundations/concepts/calibration_methods.html"><span class="ce-journey-n">4</span>Calibration</a></li><li><a href="foundations/concepts/alternatives.html"><span class="ce-journey-n">5</span>Explanations</a></li><li><a href="foundations/concepts/calibrated_interval_semantics.html"><span class="ce-journey-n">6</span>Guarantees</a></li><li aria-current="step"><a href="compare.html"><span class="ce-journey-n">7</span>Other methods</a></li></ol></nav>
+```
+
+**{doc}`Learn CE <sections/understand-ce>`, chapter 7 of 7: CE and other methods · about 10 minutes.**
+
+:::{admonition} In this chapter
+:class: ce-chapter-goals
+
+You will be able to:
+
+- match a question to the kind of method designed to answer it;
+- say how CE differs in purpose from SHAP, LIME, counterfactual methods and conformal prediction.
+
+**Before you start:** Chapters 1 and 5.
+:::
+
+<!-- /learn-ce:top -->
+
+
+
+
 <span id="calibrated-explanations-comparisons-ce-first"></span>
 
 ## Which method answers your question?
@@ -64,3 +88,21 @@ For guarantees and open qualifications, see
 For an example, read {doc}`get-started/ce-by-example`. Method papers and CE
 evaluations are listed in {doc}`citing`; assess performance on your own
 held-out data using {doc}`practitioner/evaluate_ce`.
+
+<!-- learn-ce:bottom -->
+
+(learn-ce-ch7-in-the-software)=
+## In the software
+
+Moving from SHAP or LIME? {doc}`Coming from SHAP or LIME <get-started/coming-from-shap-lime>` maps each familiar step to the CE call.
+
+(learn-ce-ch7-check-yourself)=
+## Check yourself
+
+:::{dropdown} Do CE's factual weights add up to the prediction, as SHAP values do?
+No. CE weights compare calibrated predictions under different feature ranges; they are not an additive decomposition.
+:::
+
+**You have finished Learn CE.** Apply it with the user guide in {doc}`Use CE <sections/in-practice>`, or return to the {doc}`chapter overview <sections/understand-ce>`.
+
+<!-- /learn-ce:bottom -->

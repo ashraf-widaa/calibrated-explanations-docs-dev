@@ -1,5 +1,31 @@
 # How CE Calibrates: Venn–Abers and Conformal Predictive Systems
 
+<!-- learn-ce:top -->
+
+```{raw} html
+<nav class="ce-journey ce-chapters" aria-label="Learn CE, chapter 4 of 7"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>Why CE</a></li><li><a href="../../get-started/ce-tasks-and-modes.html"><span class="ce-journey-n">2</span>Tasks &amp; modes</a></li><li><a href="ce_workflow.html"><span class="ce-journey-n">3</span>Workflow</a></li><li aria-current="step"><a href="calibration_methods.html"><span class="ce-journey-n">4</span>Calibration</a></li><li><a href="alternatives.html"><span class="ce-journey-n">5</span>Explanations</a></li><li><a href="calibrated_interval_semantics.html"><span class="ce-journey-n">6</span>Guarantees</a></li><li><a href="../../compare.html"><span class="ce-journey-n">7</span>Other methods</a></li></ol></nav>
+```
+
+**{doc}`Learn CE <../../sections/understand-ce>`, chapter 4 of 7: How CE calibrates · about 40 minutes.**
+
+:::{admonition} In this chapter
+:class: ce-chapter-goals
+
+You will be able to:
+
+- explain how a Venn–Abers predictor turns a classifier's scores into a pair of probabilities and one merged probability;
+- explain how a conformal predictive system turns regression residuals into a predictive distribution;
+- follow how probabilistic regression combines the two;
+- state the assumptions each method needs.
+
+**Before you start:** Chapters 2 and 3. Basic probability (frequencies, quantiles) helps; the notation is defined at the start.
+:::
+
+<!-- /learn-ce:top -->
+
+
+
+
 :::{admonition} About this page
 :class: note
 
@@ -521,7 +547,9 @@ with the guarantee, which averages over calibration sets as well as over new cas
 single calibration set can land somewhat above or below the requested rate.
 :::
 
-## 4. Classification, interval regression and thresholded regression
+<span id="4-classification-interval-regression-and-thresholded-regression"></span><span id="classification-interval-regression-and-thresholded-regression"></span>
+
+## 4. Classification, interval regression and probabilistic regression
 
 :::{div} ce-table-compact
 | Mode | Call | Method | Output |
@@ -534,14 +562,14 @@ single calibration set can land somewhat above or below the requested rate.
 The two kinds of interval answer different questions. *Terms under review.*
 
 :::{div} ce-table-compact
-| | Classification and thresholded regression | Interval regression |
+| | Classification and probabilistic regression | Interval regression |
 |---|---|---|
 | What is uncertain | A probability | The value of {math}`y` |
 | Interval | Venn–Abers pair {math}`[p_0, p_1]` (*probability interval*) | CPS percentiles in units of {math}`y` (*prediction interval*) |
 | Formal statement | Calibration of {math}`p_Y`, selected by the unknown true label | Marginal coverage of {math}`y` |
 :::
 
-:::{admonition} How CE does it: thresholded regression
+:::{admonition} How CE does it: probabilistic regression
 :class: tip
 
 CE splits the calibration set at random (seeded) into two halves. A CPS fitted on the
@@ -621,7 +649,7 @@ notes that explanation intervals may not carry the same guarantees (Löfström e
 The CE authors are reviewing the following points, and this page will be updated with
 their decisions:
 
-- the wording of the Venn–Abers guarantee, including for thresholded regression;
+- the wording of the Venn–Abers guarantee, including for probabilistic regression;
 - whether coverage is stated as "at least" or "about" the requested rate, and the
   Mondrian statement;
 - the terms *probability interval* and *prediction interval*;
@@ -630,6 +658,7 @@ their decisions:
 - how the uncertainty intervals of feature weights should be described.
 :::
 
+(calibration-methods-exercises)=
 ## 6. Exercises
 
 1. Is a model that always predicts the base rate calibrated? Is it useful?
@@ -655,6 +684,27 @@ their decisions:
 7. The calibration set is split in half between the CPS and Venn–Abers.
 :::
 
+
+
+
+<!-- learn-ce:bottom -->
+
+(learn-ce-ch4-in-the-software)=
+## In the software
+
+Calibration happens in `calibrate`. Options that change it: `bins` for Mondrian (conditional) calibration and a difficulty estimator for regression; see the {doc}`parameter reference <parameter-reference>`, {doc}`conditional calibration <../how-to/conditional_calibration>` and {doc}`normalisation and difficulty estimation <../../practitioner/advanced/normalization-guide>`.
+
+To check calibration on your own held-out data, use {doc}`Evaluate CE <../../practitioner/evaluate_ce>`.
+
+(learn-ce-ch4-check-yourself)=
+## Check yourself
+
+Work through the {ref}`exercises at the end of this chapter <calibration-methods-exercises>`.
+
+**Next chapter (5 of 7):** {doc}`Factual and alternative explanations <alternatives>`.
+
+<!-- /learn-ce:bottom -->
+
 ## References
 
 **Calibrated Explanations** (full list: {doc}`../../citing`)
@@ -668,7 +718,7 @@ their decisions:
 
 **Venn–Abers and conformal prediction**
 
-- Vovk, V., and Petej, I. (2014). Venn-Abers predictors. *Proceedings of UAI 2014*.
+- Vovk, V., and Petej, I. (2014). Venn–Abers predictors. *Proceedings of UAI 2014*.
   [arXiv:1211.0025](https://arxiv.org/abs/1211.0025).
 - Vovk, V., Petej, I., and Fedorova, V. (2015). Large-scale probabilistic predictors with
   and without guarantees of validity. *Advances in Neural Information Processing Systems

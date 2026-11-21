@@ -30,8 +30,8 @@ def test_reading_order_targets_exist() -> None:
 
 def test_overview_connects_prediction_to_ce_without_a_navigation_inventory() -> None:
     text = LANDING.read_text(encoding="utf-8")
-    assert text.index("## CE: What & Why") < text.index("## How CE Works")
-    assert "calibrates the model's outputs" in text
+    assert text.index("## Part 1: what CE is for") < text.index("## Part 2: how CE works")
+    assert "tutorial in seven chapters" in text
     assert "grid-item-card" not in text
     assert "| # | Question |" not in text
 
@@ -48,7 +48,7 @@ def test_regulation_entry_is_relabelled_and_not_a_compliance_claim() -> None:
     assert "not evidence of compliance" in landing
     assert "eu-ai-act-compliance" in landing
     group = landing_raw.split("```{toctree}")[1].split("```")[0]
-    assert group.index("why-ce") < group.index("ce-tasks-and-modes") < group.index("compare")
+    assert group.index("what-is-ce") < group.index("ce-tasks-and-modes") < group.index("compare")
 
 
 def test_calibration_is_distinguished_from_accuracy_and_correctness() -> None:

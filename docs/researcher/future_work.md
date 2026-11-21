@@ -20,7 +20,7 @@ regression intervals). It does not currently provide, and does not claim,
 distribution-free coverage guarantees for feature-importance rankings or
 simultaneous feature comparisons. Whether such a guarantee is even
 theoretically attainable for rule-based feature weights is an open question
-connected to conformal prediction theory and Venn-Abers calibration.
+connected to conformal prediction theory and Venn–Abers calibration.
 
 ### Explanation stability across calibration samples
 

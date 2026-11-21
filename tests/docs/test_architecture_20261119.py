@@ -40,7 +40,7 @@ def _entries(rel: str) -> list[tuple[str | None, str]]:
 def test_sidebar_root_is_home_and_five_sections() -> None:
     assert _entries("index.md") == [
         ("Get Started", "get-started/index"),
-        ("Understand CE", "sections/understand-ce"),
+        ("Learn CE", "sections/understand-ce"),
         ("Use CE", "sections/in-practice"),
         ("Software Architecture & Integration", "sections/software-integration"),
         ("Project", "sections/project-evolution"),
@@ -51,14 +51,14 @@ def test_sidebar_root_is_home_and_five_sections() -> None:
 def test_section_hubs_parent_their_pages_in_reading_order() -> None:
     expected = {
         "get-started/index.md": [
-            "what-is-ce", "get-started/try-in-browser", "get-started/installation",
+            "get-started/try-in-browser", "get-started/installation",
             "foundations/how-to/interpret_explanations", "get-started/apply-to-your-data",
         ],
         "sections/understand-ce.md": [
-            "get-started/why-ce", "get-started/ce-tasks-and-modes",
+            "what-is-ce", "get-started/ce-tasks-and-modes",
             "foundations/concepts/ce_workflow", "foundations/concepts/calibration_methods",
-            "foundations/concepts/calibrated_interval_semantics",
-            "foundations/concepts/alternatives", "compare", "foundations/index",
+            "foundations/concepts/alternatives",
+            "foundations/concepts/calibrated_interval_semantics", "compare", "foundations/index",
         ],
         "sections/in-practice.md": [
             "https://games.grejna.ai/",
@@ -109,7 +109,6 @@ def test_ml_foundations_close_understand_ce_and_are_not_a_get_started_step() -> 
 
 def test_get_started_is_one_path_with_the_browser_quick_start_before_installation() -> None:
     assert _entries("get-started/index.md") == [
-        ("What CE Is", "what-is-ce"),
         ("Quick Start", "get-started/try-in-browser"),
         ("Your First CE Explanation in Python", "get-started/first-explanation-python"),
         ("Installation", "get-started/installation"),

@@ -78,9 +78,9 @@ def test_compare_page_has_one_descriptive_label() -> None:
     index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
     practice = (SECTIONS / "in-practice.md").read_text(encoding="utf-8")
     what = (SECTIONS / "understand-ce.md").read_text(encoding="utf-8")
-    assert "Comparison with Other Methods <../compare>" in what
+    assert "7. CE and Other Methods <../compare>" in what
     assert "The Explainability Gap" not in index + what
-    assert "{doc}`Comparison with other methods <../compare>`" in practice
+    assert "{doc}`chapter 7 <../compare>`" in practice
 
 
 def test_project_landing_routes_to_readme_and_feedback() -> None:

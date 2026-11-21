@@ -18,7 +18,6 @@ GET_STARTED = DOCS / "get-started"
 INDEX = GET_STARTED / "index.md"
 
 QUICK_START_TOCTREE = [
-    ("What CE Is", "../what-is-ce"),
     ("Quick Start", "try-in-browser"),
     ("Your First CE Explanation in Python", "first-explanation-python"),
     ("Installation", "installation"),

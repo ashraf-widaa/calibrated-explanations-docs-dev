@@ -7,7 +7,7 @@ table and the plot below are CE outputs produced by the code of the
 step by step; this page is regenerated from that run. This is an educational
 example on a public dataset, not clinical decision support.
 
-[Why CE](why-ce.md) explains why CE adds a calibration
+[Why CE was developed](../what-is-ce.md) explains why CE adds a calibration
 step and how to read its outputs.
 
 **Without code.** This page shows the prediction of the

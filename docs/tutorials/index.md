@@ -12,7 +12,7 @@ numbers.
 **Before these tutorials.** For the ideas, start with the
 {doc}`Quick Start <../get-started/try-in-browser>`; the first complete Python example is
 {doc}`Your First CE Explanation in Python <../get-started/first-explanation-python>`. Then
-{doc}`../get-started/why-ce`,
+{doc}`../what-is-ce`,
 {doc}`CE by example <../get-started/ce-by-example>`,
 {doc}`../get-started/ce-tasks-and-modes` and
 {doc}`../get-started/apply-overview`.
@@ -47,6 +47,6 @@ data), {doc}`../foundations/how-to/integrate_with_pipelines` and the
 
 Python walkthrough <../get-started/quickstart_walkthrough>
 Classification Tutorial <../get-started/quickstart_classification>
-Regression and Thresholded Regression <../get-started/quickstart_regression>
+Interval and Probabilistic Regression <../get-started/quickstart_regression>
 Guarded explanations tutorial <../get-started/quickstart_guarded>
 ```

@@ -161,7 +161,9 @@ pred, (low, high) = explainer.predict(
 )
 ```
 
-## Probabilistic or thresholded regression
+<span id="probabilistic-or-thresholded-regression"></span>
+
+## Probabilistic regression
 
 ```python
 p = explainer.predict_proba(X_sample, threshold=120.0)
@@ -175,7 +177,7 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 ### Classification
 
 - **Calibration prerequisites**: fit on proper split and calibrate on held-out calibration split.
-- **Mode-specific guarantees**: CE returns a Venn-Abers pair and a merged class probability; the exact pair/merged-probability validity wording remains under author review (SR-03).
+- **Mode-specific guarantees**: CE returns a Venn–Abers pair and a merged class probability; the exact pair/merged-probability validity wording remains under author review (SR-03).
 - **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
 - **Explicit non-guarantees**: no guarantee under drift or regime shift.
 - **Explanation-envelope limits**: feature-level intervals are model-response summaries, not causal claims.
@@ -190,10 +192,10 @@ p, (plo, phi) = explainer.predict_proba(X_sample, uq_interval=True, threshold=12
 - **Explanation-envelope limits**: interval effects on explanations summarize model behavior under perturbation.
 - **Formal semantics**: {doc}`../foundations/concepts/calibrated_interval_semantics`.
 
-### Probabilistic or thresholded regression
+### Probabilistic regression
 
 - **Calibration prerequisites**: fit regression model and calibrate before threshold queries.
-- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn-Abers; the exact validity statement remains under author review (SR-15).
+- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn–Abers; the exact validity statement remains under author review (SR-15).
 - **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
 - **Explicit non-guarantees**: no guarantee under drift and no causal guarantee from threshold probabilities.
 - **Explanation-envelope limits**: feature-level probability shifts are model-response summaries.

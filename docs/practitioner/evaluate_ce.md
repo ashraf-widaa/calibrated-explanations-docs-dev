@@ -242,7 +242,7 @@ conditions, is under review by the CE authors.*
 ## Where next
 
 You have now run, read, applied and checked CE. To go deeper, study
-{doc}`Understand CE <../sections/understand-ce>` (workflow, calibration methods
+{doc}`Learn CE <../sections/understand-ce>` (workflow, calibration methods
 and the guarantees by mode), or browse the task guides and playbooks in
 {doc}`CE in Practice <../sections/in-practice>`.
 

@@ -101,7 +101,6 @@ def test_retired_sixty_second_page_redirects_to_path_c() -> None:
     assert "get-started/ce-tasks-and-modes.html#choosing-your-workflow" in text
 
 WORKFLOW_FIGURE_PAGES = {
-    "get-started/why-ce.md": "../_static/figures/",
     "foundations/concepts/ce_workflow.md": "../../_static/figures/",
 }
 

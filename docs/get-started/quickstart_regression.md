@@ -25,10 +25,12 @@ into training, calibration and test sets.
 - **Explanation-envelope limits**: feature-level intervals summarize model behavior under perturbation.
 - **Formal semantics**: {doc}`../foundations/concepts/calibrated_interval_semantics`.
 
-## Probabilistic or thresholded regression semantics note
+<span id="probabilistic-or-thresholded-regression-semantics-note"></span>
+
+## Probabilistic regression semantics note
 
 - **Calibration prerequisites**: fit on `x_proper, y_proper` and calibrate on held-out `x_cal, y_cal`.
-- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn-Abers; the exact validity statement remains under author review (SR-15).
+- **Mode-specific guarantees**: threshold queries return event probabilities and ranges from CPS scores followed by Venn–Abers; the exact validity statement remains under author review (SR-15).
 - **Assumptions**: exchangeability under the method-specific calibration protocol; the alternative distribution-match wording remains under author review (SR-01).
 - **Explicit non-guarantees**: no guarantee under drift, and no causal guarantee from threshold probabilities.
 - **Explanation-envelope limits**: feature-level intervals summarize model behavior under perturbation.

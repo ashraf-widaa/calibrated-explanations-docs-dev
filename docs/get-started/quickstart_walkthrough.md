@@ -7,7 +7,7 @@ The code and displayed outputs come from the same executed notebook.
 
 You can run the cells yourself: [download this walkthrough as a Jupyter notebook](path:../_static/notebooks/quickstart_walkthrough.ipynb). The same numerical example
 without code is [CE by example](ce-by-example.md). The explanation of
-[Why CE](why-ce.md) introduces the role of calibration; other prediction
+[Why CE was developed](../what-is-ce.md) introduces the role of calibration; other prediction
 tasks are covered in [Tasks, modes and capabilities](ce-tasks-and-modes.md).
 
 **Python tutorial, in depth.** The [Python quickstart](quickstart.md)
@@ -599,7 +599,9 @@ system. Under exchangeability, intervals built this way contain the true value
 for about 90% of cases *on average*; they do not promise 90% for each
 individual case. *Wording under review by the CE authors.*
 
-### Probabilistic (thresholded) regression
+<span id="probabilistic-thresholded-regression"></span>
+
+### Probabilistic regression
 
 Pass a `threshold` to ask for the calibrated probability of an event on the
 numeric target. CE returns **P(y ≤ threshold)** in the second column.

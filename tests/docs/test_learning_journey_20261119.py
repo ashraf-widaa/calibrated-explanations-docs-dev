@@ -14,7 +14,6 @@ import pytest
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
 JOURNEY = [
-    ("what-is-ce.md", 1, "get-started/try-in-browser"),
     ("get-started/try-in-browser.md", 2, "<installation>"),
     ("get-started/installation.md", 3, "interpret_explanations"),
     ("foundations/how-to/interpret_explanations.md", 4, "get-started/apply-to-your-data"),

@@ -25,7 +25,7 @@ problems are covered in {doc}`Troubleshooting <../get-started/troubleshooting>`.
 | {doc}`Your First CE Explanation in Python <../get-started/first-explanation-python>` | **Start here.** Install, then one patient and one district from data to calibrated predictions, factual and alternative explanations, and a threshold question (13 steps) |
 | {doc}`Python quickstart <../get-started/quickstart>` | A shorter, single classification example (breast-cancer data), in about 10 minutes |
 | {doc}`Classification tutorial <../get-started/quickstart_classification>` | Binary and multiclass classification, probabilities and their ranges, factual and alternative explanations |
-| {doc}`Regression tutorial <../get-started/quickstart_regression>` | Prediction intervals (interval regression) and threshold probabilities (thresholded regression) from one model |
+| {doc}`Regression tutorial <../get-started/quickstart_regression>` | Prediction intervals (interval regression) and threshold probabilities (probabilistic regression) from one model |
 | {doc}`Guarded explanations tutorial <../get-started/quickstart_guarded>` | Explanations restricted to typical feature values |
 
 All tutorials are listed, with a suggested order, in

@@ -129,7 +129,7 @@ probabilities. **Calibration** asks whether predicted probabilities agree with
 outcome frequencies over cases; it is different from label accuracy.
 
 CE calibrates first, then explains the calibrated output with feature rules
-and ranges. The next page, {doc}`why-ce`, shows what changes in the workflow
+and ranges. {doc}`Why CE was developed <../what-is-ce>` shows what changes in the workflow
 and follows one output. Its ranges have
 {doc}`mode-specific meanings and limits <../foundations/concepts/calibrated_interval_semantics>`;
 they do not establish that an individual prediction is correct or that a
@@ -175,7 +175,7 @@ Löfström, Löfström, Johansson and Sönströd (2024),
 
 ## From predictive models to CE
 
-The {doc}`CE workflow <why-ce>` adds calibration and explanation to these
+The {doc}`CE workflow <../foundations/concepts/ce_workflow>` adds calibration and explanation to these
 data and model roles. The {doc}`Python walkthrough <quickstart_walkthrough>`
 uses the same classification example to show the resulting predictions,
 rules and alternatives.

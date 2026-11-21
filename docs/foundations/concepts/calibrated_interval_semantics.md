@@ -1,5 +1,30 @@
 # Calibrated interval semantics
 
+<!-- learn-ce:top -->
+
+```{raw} html
+<nav class="ce-journey ce-chapters" aria-label="Learn CE, chapter 6 of 7"><ol><li><a href="../../what-is-ce.html"><span class="ce-journey-n">1</span>Why CE</a></li><li><a href="../../get-started/ce-tasks-and-modes.html"><span class="ce-journey-n">2</span>Tasks &amp; modes</a></li><li><a href="ce_workflow.html"><span class="ce-journey-n">3</span>Workflow</a></li><li><a href="calibration_methods.html"><span class="ce-journey-n">4</span>Calibration</a></li><li><a href="alternatives.html"><span class="ce-journey-n">5</span>Explanations</a></li><li aria-current="step"><a href="calibrated_interval_semantics.html"><span class="ce-journey-n">6</span>Guarantees</a></li><li><a href="../../compare.html"><span class="ce-journey-n">7</span>Other methods</a></li></ol></nav>
+```
+
+**{doc}`Learn CE <../../sections/understand-ce>`, chapter 6 of 7: Guarantees, assumptions and limits · about 20 minutes.**
+
+:::{admonition} In this chapter
+:class: ce-chapter-goals
+
+You will be able to:
+
+- state what CE's output means in each mode, and under which assumptions it holds;
+- list what CE does not guarantee, in every mode;
+- recognise statements whose exact wording is still under review by the CE authors.
+
+**Before you start:** Chapters 2 to 5. Chapter 4 gives the methods these statements refer to.
+:::
+
+<!-- /learn-ce:top -->
+
+
+
+
 This page is the semantics source for user-facing documentation.
 
 Read an output description separately from a statistical guarantee. The
@@ -17,9 +42,9 @@ New to these ideas? The Quick Start introduces each mode in plain language in
 
 Calibrated Explanations has three distinct semantics modes:
 
-1. Classification with Venn-Abers probability intervals.
+1. Classification with Venn–Abers probability intervals.
 2. Percentile/interval regression without thresholds using CPS percentile intervals.
-3. Probabilistic or thresholded regression using CPS with Venn-Abers event probabilities.
+3. Probabilistic regression using CPS with Venn–Abers event probabilities.
 
 Do not merge these into one guarantee statement.
 
@@ -55,7 +80,9 @@ the diagram does not add a guarantee for an individual case.
 - **B and C, regression:** see the {doc}`regression tutorial <../../get-started/quickstart_regression>`
   and {doc}`calibration_methods` (sections 3–4).
 
-## Mode 1: Classification (Venn-Abers)
+<span id="mode-1-classification-venn-abers"></span>
+
+## Mode 1: Classification (Venn–Abers)
 
 ### Calibration prerequisites
 - Fit on a proper training split.
@@ -113,11 +140,13 @@ the diagram does not add a guarantee for an individual case.
 - Feature-level interval effects describe model behavior under perturbation.
 - They do not guarantee intervention outcomes in the real world.
 
-## Mode 3: Probabilistic or thresholded regression (CPS + Venn-Abers)
+<span id="mode-3-probabilistic-or-thresholded-regression-cps-venn-abers"></span>
+
+## Mode 3: Probabilistic regression (CPS + Venn–Abers)
 
 ### Calibration prerequisites
 - Fit regression model on a proper training split.
-- Build threshold event probabilities through CPS outputs calibrated with Venn-Abers.
+- Build threshold event probabilities through CPS outputs calibrated with Venn–Abers.
 
 ### Mode-specific guarantees
 - Returns event probabilities and lower/upper values from CPS scores followed
@@ -180,7 +209,7 @@ documents, not part of the published site).
 
 - {doc}`How CE Calibrates <calibration_methods>`: how CE computes the probabilities and
   intervals described on this page (methods page; some wording is under author review).
-- Venn–Abers predictors: Vovk, V., and Petej, I. (2014). Venn-Abers predictors.
+- Venn–Abers predictors: Vovk, V., and Petej, I. (2014). Venn–Abers predictors.
   *Proceedings of the 30th Conference on Uncertainty in Artificial Intelligence (UAI 2014)*.
   [arXiv:1211.0025](https://arxiv.org/abs/1211.0025).
 - Inductive Venn–Abers predictors: Vovk, V., Petej, I., and Fedorova, V. (2015).
@@ -207,3 +236,25 @@ documents, not part of the published site).
 - `development/adrs/ADR-021-calibrated-interval-semantics.md` (maintainer-only docs set)
 - `development/adrs/ADR-012-documentation-and-gallery-build-policy.md` (maintainer-only docs set)
 - `development/adrs/ADR-026-explanation-plugin-semantics.md` (maintainer-only docs set)
+
+<!-- learn-ce:bottom -->
+
+(learn-ce-ch6-in-the-software)=
+## In the software
+
+Assumptions are not checked by the library. Check calibration on your own held-out data with {doc}`Evaluate CE <../../practitioner/evaluate_ce>`; for groups with different behaviour, use {doc}`Mondrian calibration <../../practitioner/playbooks/mondrian-calibration>`; recalibrate when the data change.
+
+(learn-ce-ch6-check-yourself)=
+## Check yourself
+
+:::{dropdown} Does CE's calibration still hold after the population changes?
+Not necessarily. The statements assume the calibration cases and new cases are exchangeable; after drift or a new population, recalibrate on recent data.
+:::
+
+:::{dropdown} Do feature-weight intervals carry the same guarantee as prediction intervals?
+No. They are derived from calibrated outputs and do not inherit a formal per-feature guarantee.
+:::
+
+**Next chapter (7 of 7):** {doc}`CE and other methods <../../compare>`.
+
+<!-- /learn-ce:bottom -->

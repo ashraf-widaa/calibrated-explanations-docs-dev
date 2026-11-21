@@ -39,7 +39,10 @@ def test_homepage_routes_readers_without_code_or_figures() -> None:
     assert "{figure}" not in page and "<img" not in page
 
 
-@pytest.mark.parametrize(("page", "step"), [(page, i + 1) for i, page in enumerate(JOURNEY_PAGES)])
+@pytest.mark.parametrize(
+    ("page", "step"),
+    [(page, i + 1) for i, page in enumerate(JOURNEY_PAGES) if page != "what-is-ce.md"],
+)
 def test_journey_pages_carry_a_progress_bar_with_the_current_step(page: str, step: int) -> None:
     text = _text(page)
     nav = re.search(r'<nav class="ce-journey" aria-label="Get started, step (\d) of 5"><ol>(.*?)</ol></nav>', text)

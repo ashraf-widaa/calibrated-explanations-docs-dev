@@ -33,19 +33,20 @@ def test_landing_states_the_chain_without_learning_level_labels() -> None:
 
 def test_sidebar_preserves_the_existing_reference_order() -> None:
     index = (DOCS / "index.md").read_text(encoding="utf-8")
-    assert "Understand CE <sections/understand-ce>" in index
+    # 2026-11-21: the section is the Learn CE tutorial.
+    assert "Learn CE <sections/understand-ce>" in index
     assert 'href="sections/understand-ce.html#how-ce-works"' in index
     group = LANDING.read_text(encoding="utf-8").split("```{toctree}")[1].split("```")[0]
     order = [
         "foundations/concepts/ce_workflow",
         "foundations/concepts/calibration_methods",
-        "foundations/concepts/calibrated_interval_semantics",
         "foundations/concepts/alternatives",
+        "foundations/concepts/calibrated_interval_semantics",
         "foundations/index",
     ]
     positions = [group.index(f"<../{page}>") for page in order]
     assert positions == sorted(positions)
-    assert "Guarantees and Limits by Mode <../foundations/concepts/calibrated_interval_semantics>" in group
+    assert "6. Guarantees, Assumptions and Limits <../foundations/concepts/calibrated_interval_semantics>" in group
 
 
 def test_workflow_table_separates_the_three_output_meanings() -> None:

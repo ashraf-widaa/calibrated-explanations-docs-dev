@@ -12,7 +12,7 @@ orphan: true
 assumptions matter?*
 
 This part of the documentation is now the second half of
-{doc}`Understand CE <understand-ce>`; see {ref}`How CE Works <how-ce-works>`
+{doc}`Learn CE <understand-ce>`; see {ref}`How CE Works <how-ce-works>`
 there. Its pages are unchanged:
 
 1. {doc}`The CE workflow <../foundations/concepts/ce_workflow>`.

@@ -447,7 +447,7 @@ effect of changing the instance in the real world.
 - {doc}`Read your first explanation <../foundations/how-to/interpret_explanations>`:
   every element of the records and plots.
 - {doc}`Tasks, modes and capabilities <ce-tasks-and-modes>` and
-  {doc}`Understand CE <../sections/understand-ce>`.
+  {doc}`Learn CE <../sections/understand-ce>`.
 - The {doc}`Practitioner Hub <../practitioner/index>`: tutorials, recipes and evaluation
   on your own data.
 

@@ -215,7 +215,7 @@ CE currently has two distinct difficulty paths for classification reject workflo
     `difficulty_estimator -> reject nonconformity normalization -> conformal p-values`
 
 The existing built-in path already allows `difficulty_estimator` to influence calibrated
-probabilities through Venn-Abers. The experimental path additionally normalizes reject
+probabilities through Venn–Abers. The experimental path additionally normalizes reject
 scores directly before conformal p-values and prediction sets are computed.
 
 ### Why normalize before p-values and sets

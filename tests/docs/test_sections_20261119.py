@@ -38,11 +38,11 @@ def test_section_hubs_hand_over_to_the_next_section(hub: str, next_target: str) 
 
 
 def test_understand_ce_lists_its_pages_in_one_numbered_order() -> None:
-    """The What & Why and How CE Works halves share one numbered reading order (1-8)."""
+    """Learn CE (2026-11-21): seven numbered chapters, in one order across its three parts."""
     raw = (DOCS / "sections/understand-ce.md").read_text(encoding="utf-8")
     listed = raw.split("(ce-what-why)=", 1)[1].split("**Next section:**", 1)[0]
-    numbers = [int(n) for n in re.findall(r"^(\d)\. ", listed, flags=re.MULTILINE)]
-    assert numbers == list(range(1, 9))
+    numbers = [int(n) for n in re.findall(r"^\| (\d)\. ", listed, flags=re.MULTILINE)]
+    assert numbers == list(range(1, 8))
     assert raw.index("(ce-what-why)=") < raw.index("(how-ce-works)=")
 
 

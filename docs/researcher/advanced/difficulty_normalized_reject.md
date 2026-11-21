@@ -24,7 +24,9 @@ These routes are exposed through reject metadata including `reject_rate`,
 `novelty_mask`. The aggregate relation is
 `reject_rate = ambiguity_rate + novelty_rate`.
 
-## Existing difficulty-aware Venn-Abers path
+<span id="existing-difficulty-aware-venn-abers-path"></span>
+
+## Existing difficulty-aware Venn–Abers path
 
 CE already has a difficulty-aware classification path before direct reject-score
 normalization is selected:
@@ -34,7 +36,7 @@ normalization is selected:
    interval plugin.
 3. The built-in plugin passes the estimator into `VennAbers`.
 4. `VennAbers` applies difficulty through probability scaling before
-   Venn-Abers calibration.
+   Venn–Abers calibration.
 5. The reject framework then computes `default` or `ensured` reject scores from
    the calibrated probabilities.
 

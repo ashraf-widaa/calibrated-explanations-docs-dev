@@ -596,7 +596,9 @@ system. Under exchangeability, intervals built this way contain the true value
 for about 90% of cases *on average*; they do not promise 90% for each
 individual case. *Wording under review by the CE authors.*
 
-### Probabilistic (thresholded) regression
+<span id="probabilistic-thresholded-regression"></span>
+
+### Probabilistic regression
 
 Pass a `threshold` to ask for the calibrated probability of an event on the
 numeric target. CE returns **P(y ≤ threshold)** in the second column.

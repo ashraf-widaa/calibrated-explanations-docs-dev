@@ -316,3 +316,14 @@
 .ethical-sidebar {
   display: none !important;
 }
+
+/* Learn CE: chapter goals box (2026-11-21). */
+.admonition.ce-chapter-goals {
+  border-left-color: var(--color-brand-primary);
+}
+.admonition.ce-chapter-goals > .admonition-title {
+  background: var(--color-background-secondary);
+}
+.admonition.ce-chapter-goals > .admonition-title::before {
+  background-color: var(--color-brand-primary);
+}

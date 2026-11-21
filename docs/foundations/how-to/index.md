@@ -2,7 +2,7 @@
 
 Each guide answers one practical task: what you need, the steps, and the
 output to expect. The guides are grouped by what you want to achieve. The
-concepts behind them are in {doc}`Understand CE <../../sections/understand-ce>`,
+concepts behind them are in {doc}`Learn CE <../../sections/understand-ce>`,
 and exact signatures in the {doc}`API reference <../../api/index>`.
 
 <span id="explaining-and-presenting-results"></span>

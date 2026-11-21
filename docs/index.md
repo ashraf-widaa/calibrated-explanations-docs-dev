@@ -59,7 +59,7 @@ The project, how to contribute, the terms and the source code.
 
 Home <self>
 Get Started <get-started/index>
-Understand CE <sections/understand-ce>
+Learn CE <sections/understand-ce>
 Use CE <sections/in-practice>
 Software Architecture & Integration <sections/software-integration>
 Project <sections/project-evolution>

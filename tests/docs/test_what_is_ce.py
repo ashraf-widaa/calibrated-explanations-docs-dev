@@ -41,7 +41,8 @@ def test_assumption_wording_is_marked_under_review() -> None:
 def test_page_is_reachable_from_sidebar_and_landing() -> None:
     index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
     landing = (ROOT / "docs" / "get-started" / "index.md").read_text(encoding="utf-8")
-    # 2026-11-19 redesign: What CE is is step 1 of Get started.
-    assert "Get Started <get-started/index>" in index
-    assert "What CE Is <../what-is-ce>" in landing
-    assert "{doc}`What CE is <../what-is-ce>`" in landing
+    # 2026-11-21: chapter 1 of Learn CE in the sidebar; still step 1 of the Get started path.
+    learn = (ROOT / "docs" / "sections" / "understand-ce.md").read_text(encoding="utf-8")
+    assert "Learn CE <sections/understand-ce>" in index
+    assert "1. Why CE Was Developed <../what-is-ce>" in learn
+    assert "{doc}`Why CE was developed <../what-is-ce>`" in landing

@@ -12,7 +12,7 @@ prerequisites, guarantees, assumptions, and non-guarantees.
 | --- | --- | --- |
 | Calibrated classification probabilities and intervals | Classification | {doc}`../get-started/quickstart_classification` |
 | CPS percentile intervals for regression | Percentile/interval regression | {doc}`../get-started/quickstart_regression` |
-| Threshold probabilities for regression targets | Probabilistic/thresholded regression | {doc}`probabilistic_regression` |
+| Threshold probabilities for regression targets | Probabilistic regression | {doc}`probabilistic_regression` |
 | Factual explanations | All modes | {doc}`../foundations/how-to/interpret_explanations` |
 | Alternative explanations and ensured filters | All modes | {doc}`../foundations/concepts/alternatives` |
 | Guarded in-distribution explanations | All modes | {doc}`../get-started/quickstart_guarded` |
